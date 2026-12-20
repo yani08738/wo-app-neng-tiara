@@ -117,3 +117,57 @@ Dari sisi rancangan kode dan evaluasi, terdapat dua keterbatasan yang perlu dica
 Penelitian ini telah merancang, mengimplementasikan, dan menguji aplikasi mobile pengelolaan operasional *wedding organizer* untuk Neng Tiara Make Up Dekorasi menggunakan kerangka kerja Flutter, Material Design 3, serta basis data lokal Hive (`wo_neng_tiara_box`). Sistem mengintegrasikan katalog 16 busana pengantin (`BJ-01` sampai `BJ-16`) dan 18 set dekorasi pelaminan (`DK-01` sampai `DK-18`) ke dalam alur pencatatan lima tahap yang menyimpan draf konsultasi maupun riwayat transaksi secara permanen di perangkat. Berdasarkan hasil pengujian *Black-Box* pada tujuh skenario operasional, aplikasi berhasil memvalidasi kekosongan masukan, menyimpan dan menghapus catatan jadwal, menolak penugasan ganda tim penanggung jawab (`R-01`), mengunci inventaris pada hari pelaksanaan (`R-02`), memberlakukan jeda pencucian H+1 khusus busana (`R-03`), serta melepaskan kembali status ketersediaan barang setelah acara dinyatakan selesai (`R-04`).
 
 Untuk pengembangan lanjutan, sistem dapat dilengkapi modul sinkronisasi hibrida luring-ke-awan agar pencatatan jadwal tetap aman ketika suatu saat usaha dikelola oleh lebih dari satu perangkat admin secara paralel. Selain itu, perlu dilakukan evaluasi lapangan terhadap pemilik serta staf Neng Tiara Make Up Dekorasi guna mengukur tingkat kemudahan penggunaan antarmuka dan mencatat waktu layanan konsultasi pada kondisi operasional nyata, beserta penambahan skenario uji otomatis untuk pemeriksaan mundur H-1 dan batas pergantian kalender.
+
+---
+
+## Ucapan Terima Kasih
+
+Penulis menyampaikan terima kasih kepada pengelola Neng Tiara Make Up Dekorasi di Kecamatan Jrengik, Kabupaten Sampang, Madura, atas dukungan data operasional dan inventaris selama penyusunan penelitian ini, serta kepada Program Studi Teknik Informatika, Fakultas Teknik, Universitas Islam Madura atas bimbingan akademik yang diberikan.
+
+---
+
+## Daftar Pustaka
+
+[1] “Reducing Scheduling Conflicts Using Machine Learning and Optimization Techniques,” in *2026 Eighth International Conference on Computational Intelligence and Communication Technologies (CCICT)*, 2026, doi: 10.23919/CCICTCPS00010.2026.00020.
+
+[2] T. N. Sari, N. Arifiya, A. Nurfida, and R. Hermawan, “Penentuan Waktu Standar Pada Jasa Laundry Dry and Cleaning di PT XYZ,” *Jurnal Rekayasa Sistem Industri*, vol. 9, no. 1, 2023, doi: 10.33884/jrsi.v9i1.8148.
+
+[3] R. Rachman, W. Wiguna, T. Arifin, and A. Solihat, “Sistem Informasi Manajemen Wedding Organizer Tema Adat Sunda Berbasis Web,” *Jurnal Responsif: Riset Sains dan Informatika*, vol. 5, no. 1, pp. 34–42, 2023, doi: 10.51977/jti.v5i1.960.
+
+[4] Andini, “Sistem Informasi Manajemen Nazwa Wedding Organizer Berbasis Web,” *Jurnal Perangkat Lunak*, vol. 3, no. 3, pp. 124–135, 2021. [Online]. Available: https://jurnalftik.unisi.ac.id/index.php/jupel/article/download/1714/1042/
+
+[5] M. Aman and Suroso, “Pengembangan Sistem Informasi Wedding Organizer Menggunakan Pendekatan Sistem Berorientasi Objek Pada CV Pesta,” *Jurnal Janitra Informatika dan Sistem Informasi*, vol. 1, no. 1, pp. 47–60, 2021, doi: 10.25008/janitra.v1i1.119.
+
+[6] D. D. S. Fatimah and I. M. Faizal, “Rancang Bangun Sistem Informasi Wedding Organizer Berbasis Web Menggunakan Metode Unified Approach,” *Jurnal Algoritma*, vol. 18, no. 1, pp. 254–265, 2021, doi: 10.33364/algoritma/v.18-1.841.
+
+[7] R. Wulandari, R. Setiawan, and A. Mulyani, “Perancangan Sistem Informasi Manajemen Wedding Organizer Online Menggunakan Scrum,” *Jurnal Algoritma*, vol. 16, no. 2, pp. 139–150, 2020, doi: 10.33364/algoritma/v.16-2.139.
+
+[8] D. Handoko, “Rancang Bangun Sistem Booking Online Wedding Organizer Berbasis Mobile,” *CHAIN: Journal of Computer Technology, Computer Engineering, and Informatics*, vol. 2, no. 4, pp. 193–202, 2024, doi: 10.58602/chain.v2i4.152.
+
+[9] Nuranisyah, Yulianto, and E. R. Putra, “Web-Based Information System for Rental and Asset Data Collection on Wedding Organizer using Laravel Framework,” *Tepian*, vol. 3, no. 3, pp. 132–138, 2022, doi: 10.51967/tepian.v3i3.741.
+
+[10] P. N. Marasabessy, K. Falgenti, and A. T.W, “Perancangan Sistem Informasi Penyewaan Paket Pernikahan dan Resepsi di Yulizal Wedding Berbasis Java Netbeans,” *JUST IT: Jurnal Sistem Informasi, Teknologi Informasi dan Komputer*, vol. 11, no. 2, pp. 56–62, 2021, doi: 10.24853/justit.11.2.56-62.
+
+[11] I. B. Marlina, D. H. N. I., and A. B. Syahputra, “Perancangan Sistem Informasi Pemesanan Wedding Organizer pada Sanggar Kemanten Berbasis Web,” *JURSIMA*, 2022.
+
+[12] A. Choerudin, J. Windarta, and Sumardi, “Perancangan Sistem Informasi Peminjaman Alat dan Peralatan Laboratorium Berbasis RFID,” *Journal of Telecommunication, Electronics, and Control Engineering (JTECE)*, vol. 3, no. 1, pp. 41–47, 2021, doi: 10.20895/jtece.v3i1.251.
+
+[13] S. Suwartiningsih and M. Mujito, “Rancangan Sistem Informasi Peminjaman Barang Pada Lipi Pusat Penelitian Ekonomi,” *Jurnal Mahasiswa Sistem Informasi (JMSI)*, vol. 3, no. 2, pp. 84–93, 2022, doi: 10.24127/jmsi.v3i2.2154.
+
+[14] Syarli, M. Assidiq, and A. Mulya, “Sistem Informasi Peminjaman Kendaraan Dinas Berbasis Web,” in *Journal Peqguruang: Conference Series*, vol. 2, no. 1, p. 43, 2020, doi: 10.35329/jp.v2i1.1369.
+
+[15] S. Z. Sunata and W. C. Wibowo, “Implementasi Automated Conflict Testing Untuk Mencegah Double Booking Pada Sistem Penjadwalan Klinik Gigi,” *Jurnal Media Computer Science*, vol. 5, no. 3, pp. 1139–1148, 2026, doi: 10.37676/jmcs.v5i3.11809.
+
+[16] M. F. A. Arguelles, K. Z. Arsolon, K. M. Daban, A. Lualhati, J. V. Baustista, and E. Pineda, “FGM Track: A Web-Based Appointment and Payment System for Faye Gumabay-Magalona Dental Clinic using Rule-Based Algorithms and Integrated Data Analytics,” *International Journal of Research and Innovation in Applied Science (IJRIAS)*, vol. 10, no. 10, pp. 931–941, 2025, doi: 10.51584/IJRIAS.2025.1010000076.
+
+[17] Y. Zhang, “Development of an integrated intelligent BIM-based model for multi-objective optimization in engineering assembly processes,” *PLOS ONE*, vol. 20, no. 11, p. e0333354, 2025, doi: 10.1371/journal.pone.0333354.
+
+[18] R. F. Syah, A. Eviyanti, A. W. Azinar, and A. S. Fitrani, “Implementasi Arsitektur Offline-First dan Sinkronisasi Asinkron pada Aplikasi Point of Sale Multi-Outlet,” *JEKIN - Jurnal Teknik Informatika*, vol. 6, no. 3, 2026, doi: 10.58794/jekin.v6i3.2683.
+
+[19] S. Mahzarena, “Implementasi Aplikasi Pemantauan dan Reservasi Layanan Laundry Self-Service Berbasis Mobile Menggunakan Metode Waterfall,” *Journal of Information System Research (JOSH)*, vol. 6, no. 2, 2024, doi: 10.47065/josh.v6i2.6377.
+
+[20] M. Paramita and Y. Pernando, “Optimalisasi Pelayanan Laundry: Perancangan dan Pengembangan Aplikasi Mobile Android Easy Wash,” *Kajian Ilmiah Informatika dan Komputer (KLIK)*, vol. 4, no. 3, 2023, doi: 10.30865/klik.v4i3.1384.
+
+[21] I. W. D. Putra, P. Satwika, and I. N. Y. Anggara, “Rancang Bangun Sistem Informasi Manajemen Laundry (Simadry),” *Jurnal Ilmiah Teknik Informatika dan Sistem Informasi (JITISI)*, vol. 12, 2023, doi: 10.36595/jitisi.v8i2.1212.
+
+[22] A. T. Pradana, H. M. Az-Zahra, and N. H. Wardanai, “Perancangan Interaksi dan Antarmuka Pengguna Sistem Informasi Pelayanan Jasa Laundry menggunakan Pendekatan Human Centered Design,” *Jurnal Pengembangan Teknologi Informasi dan Ilmu Komputer*, vol. 6, no. 8, pp. 3864–3871, 2022. [Online]. Available: https://j-ptiik.ub.ac.id/index.php/j-ptiik/article/view/11465

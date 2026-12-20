@@ -1,8 +1,8 @@
 # Pengembangan Aplikasi Mobile Pengelolaan Operasional Wedding Organizer Menggunakan Flutter dan Hive dengan Pengujian Black-Box
 
-**[Nama Penulis Pertama]¹\*, [Nama Penulis Kedua]²**  
-¹²Program Studi Teknik Informatika, Fakultas Teknik, Universitas Islam Madura, Pamekasan, Indonesia  
-\*Email Korespondensi: `[email.penulis@uim.ac.id]`
+**Suryani Amilia Putri¹\***  
+¹Program Studi Teknik Informatika, Fakultas Teknik, Universitas Islam Madura, Pamekasan, Indonesia  
+\*Email Korespondensi: `suryaniamiliaputri@gmail.com`
 
 ---
 
@@ -82,10 +82,10 @@ Seluruh tujuh skenario pada Tabel 2 dijalankan secara langsung pada aplikasi unt
 | 1 | Validasi konflik jadwal tim PJ (`R-01`) | Input jadwal baru `maftah` pada tanggal `2026-12-25` dengan `Tim A (Budi)` ditolak karena `Tim A (Budi)` sudah bertugas pada transaksi `khoir` di tanggal tersebut; tampil notifikasi merah `DITOLAK (Rule R-01): Tim A (Budi) sudah bertugas di tanggal 2026-12-25!`. | `Gambar 1` | Berhasil |
 | 2 | Validasi konflik inventaris (`R-02`) | Pada tanggal `2026-12-25`, kartu `BJ-01` dan `BJ-02` yang dipakai transaksi `khoir` menampilkan label merah `Terpakai Hari H (R-02)` dengan tombol `Pilih Ini` nonaktif, sedangkan `BJ-03` tetap berstatus `Tersedia`. | `Gambar 2` | Berhasil |
 | 3 | Penerapan *laundry* H+1 (`R-03`) | Saat pemilih tanggal digeser ke `2026-12-26` (H+1 dari jadwal `2026-12-25`), kartu `BJ-01` dan `BJ-02` otomatis menampilkan label merah `Laundry H+1 (R-03)` dan tombol pemilihan tetap terkunci, sedangkan `BJ-03` tetap `Tersedia`. | `Gambar 3` | Berhasil |
-| 4 | Pengembalian barang ke gudang (`R-04`) | Tombol hijau `Selesai Acara / Kembali Gudang (R-04)` pada transaksi `khoir` mengubah chip status menjadi `Selesai`, memunculkan notifikasi `Rule R-04 Aktif: Barang kembali ke gudang!`, dan mengembalikan `BJ-01` serta `BJ-02` ke status `Tersedia` pada `2026-12-26`. | `Gambar 4` dan `Gambar 5` | Berhasil |
-| 5 | Penyimpanan data booking | Transaksi yang disimpan muncul secara terstruktur pada halaman `4. Catatan` (`khoir` dan `Mafthah & Andi`) lengkap dengan tanggal acara, tanggal `Laundry H+1 (R-03)`, tim PJ, dan rincian aset. | Tangkapan layar `LOCAL` | Berhasil |
-| 6 | Penghapusan data booking | Menekan ikon hapus pada kartu booking mengurangi daftar transaksi di halaman `4. Catatan` (dari 3 menjadi 2 catatan) dan menampilkan notifikasi jingga `Jadwal booking berhasil dihapus.`. | Tangkapan layar `Hapus data booking` | Berhasil |
-| 7 | Validasi *input* kosong | Menekan `Simpan & Kunci Jadwal` saat kolom `Nama Pengantin & Lokasi Acara` kosong ditolak dengan notifikasi jingga `Harap isi Nama Pengantin & Lokasi Acara!`. | Tangkapan layar `validasi input kosong` | Berhasil |
+| 4 | Pengembalian barang ke gudang (`R-04`) | Tombol hijau `Selesai Acara / Kembali Gudang (R-04)` pada transaksi `khoir` mengubah chip status menjadi `Selesai`, memunculkan notifikasi `Rule R-04 Aktif: Barang kembali ke gudang!`, dan mengembalikan `BJ-01` serta `BJ-02` ke status `Tersedia` pada `2026-12-26`. | `Gambar 4(a)` dan `Gambar 4(b)` | Berhasil |
+| 5 | Penyimpanan data booking | Transaksi yang disimpan muncul secara terstruktur pada halaman `4. Catatan` (`khoir` dan `Mafthah & Andi`) lengkap dengan tanggal acara, tanggal `Laundry H+1 (R-03)`, tim PJ, dan rincian aset. | `Gambar 5` | Berhasil |
+| 6 | Penghapusan data booking | Menekan ikon hapus pada kartu booking mengurangi daftar transaksi di halaman `4. Catatan` (dari 3 menjadi 2 catatan) dan menampilkan notifikasi jingga `Jadwal booking berhasil dihapus.`. | `Gambar 6` | Berhasil |
+| 7 | Validasi *input* kosong | Menekan `Simpan & Kunci Jadwal` saat kolom `Nama Pengantin & Lokasi Acara` kosong ditolak dengan notifikasi jingga `Harap isi Nama Pengantin & Lokasi Acara!`. | `Gambar 7` | Berhasil |
 
 ![Pengujian Konflik Jadwal Tim Penanggung Jawab (R-01)](../Pengujian/Gambar%201.%20Pengujian%20Konflik%20Jadwal%20Tim%20Penanggung%20Jawab%20%28R-01%29.png)  
 **Gambar 1.** Penolakan transaksi baru oleh Rule `R-01` ketika `Tim A (Budi)` sudah terjadwal pada `2026-12-25`.
@@ -97,12 +97,21 @@ Seluruh tujuh skenario pada Tabel 2 dijalankan secara langsung pada aplikasi unt
 **Gambar 3.** Pemberlakuan status `Laundry H+1 (R-03)` pada `BJ-01` dan `BJ-02` saat tanggal digeser ke `2026-12-26`.
 
 ![Pengujian Eksekusi Tombol Selesai Acara (R-04)](../Pengujian/SELESAI%20ACARA.png)  
-**Gambar 4.** Perubahan status transaksi `khoir` menjadi `Selesai` beserta notifikasi aktivasi Rule `R-04`.
+**Gambar 4(a).** Perubahan status transaksi `khoir` menjadi `Selesai` beserta notifikasi aktivasi Rule `R-04`.
 
 ![Verifikasi Ketersediaan Inventaris Pasca Rule R-04](../Pengujian/Screenshot%202026-12-20%20132157.png)  
-**Gambar 5.** Status `BJ-01` dan `BJ-02` kembali `Tersedia` setelah transaksi diselesaikan melalui Rule `R-04`.
+**Gambar 4(b).** Status `BJ-01` dan `BJ-02` kembali `Tersedia` setelah transaksi diselesaikan melalui Rule `R-04`.
 
-Pengamatan langsung pada Gambar 1 hingga Gambar 5 memperlihatkan bahwa keempat aturan bisnis bekerja saling melengkapi untuk menjaga konsistensi operasional. Rule `R-01` mencegah satu tim penanggung jawab ditugaskan pada dua lokasi berbeda di hari yang sama sebelum data masuk ke Hive. Pada tingkat inventaris, Rule `R-02` dan `R-03` memblokir pemilihan ulang `BJ-01` dan `BJ-02` pada hari acara maupun hari berikutnya, sambil tetap membiarkan busana lain yang tidak terikat jadwal (`BJ-03`) tersedia untuk dipilih klien lain. Setelah tombol penyelesaian acara pada Gambar 4 dijalankan, penghitung status langsung melepaskan penguncian sehingga `BJ-01` dan `BJ-02` tampil hijau kembali pada Gambar 5.
+![Pengujian Penyimpanan Data Booking pada Halaman Catatan](../Pengujian/LOCAL%20.png)  
+**Gambar 5.** Daftar riwayat transaksi tersimpan pada penyimpanan lokal Hive di halaman `4. Catatan`.
+
+![Pengujian Penghapusan Data Booking](../Pengujian/Hapus%20data%20booking.png)  
+**Gambar 6.** Penghapusan transaksi pada halaman `4. Catatan` disertai notifikasi konfirmasi.
+
+![Pengujian Validasi Input Kosong](../Pengujian/validasi%20input%20kosong.png)  
+**Gambar 7.** Penolakan penyimpanan ketika kolom `Nama Pengantin & Lokasi Acara` masih kosong.
+
+Pengamatan langsung pada Gambar 1 hingga Gambar 7 memperlihatkan bahwa seluruh aturan bisnis dan kendali antarmuka bekerja saling melengkapi untuk menjaga konsistensi operasional. Rule `R-01` pada Gambar 1 mencegah satu tim penanggung jawab ditugaskan pada dua lokasi berbeda di hari yang sama sebelum data masuk ke Hive. Pada tingkat inventaris, Rule `R-02` (Gambar 2) dan Rule `R-03` (Gambar 3) memblokir pemilihan ulang `BJ-01` dan `BJ-02` pada hari acara maupun hari berikutnya, sambil tetap membiarkan busana lain yang tidak terikat jadwal (`BJ-03`) tersedia untuk dipilih klien lain. Setelah tombol penyelesaian acara pada Gambar 4(a) dijalankan, sistem langsung melepaskan penguncian sehingga `BJ-01` dan `BJ-02` tampil hijau kembali pada Gambar 4(b). Sementara itu, Gambar 5 hingga Gambar 7 membuktikan bahwa persistensi riwayat transaksi pada Hive, penghapusan catatan booking, serta penolakan masukan nama pengantin kosong berjalan sesuai perilaku yang diharapkan.
 
 ### 3.3. Pembahasan Komparatif dan Keterbatasan Sistem
 

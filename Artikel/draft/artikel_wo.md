@@ -62,3 +62,58 @@ Untuk memastikan kesesuaian perilaku sistem terhadap kebutuhan operasional, peng
 | 5 | Penyimpanan data booking | Mengisi nama pengantin, memilih tanggal, tim PJ, serta barang yang tersedia, lalu menekan `Simpan & Kunci Jadwal`. | Data booking tersimpan permanen ke Hive (`wo_neng_tiara_box`) dan tampil di halaman `4. Catatan`. |
 | 6 | Penghapusan data booking | Menekan ikon hapus (tempat sampah) pada salah satu kartu jadwal di halaman `4. Catatan`. | Data booking terhapus dari daftar serta basis data Hive dan muncul notifikasi konfirmasi penghapusan. |
 | 7 | Validasi *input* kosong | Menekan tombol `Simpan & Kunci Jadwal` pada halaman `3. Jadwal` saat kolom `Nama Pengantin & Lokasi Acara` masih kosong. | Sistem menolak penyimpanan dan memunculkan notifikasi peringatan agar nama pengantin dan lokasi acara diisi terlebih dahulu. |
+
+---
+
+## 3. Hasil dan Pembahasan
+
+### 3.1. Implementasi Aplikasi Mobile dan Penyimpanan Lokal Hive
+
+Implementasi sistem menghasilkan aplikasi mobile lintas perangkat Neng Tiara Dekorasi berbasis Flutter dan Material Design 3 yang beroperasi mandiri menggunakan penyimpanan lokal Hive (`wo_neng_tiara_box`). Pada halaman beranda, aplikasi menyajikan identitas usaha Neng Tiara Make Up Dekorasi secara terstruktur disertai tombol navigasi langsung menuju katalog busana pengantin. Seluruh 34 unit inventaris—terdiri atas 16 busana pengantin (`BJ-01` hingga `BJ-16`) dan 18 set dekorasi pelaminan (`DK-01` hingga `DK-18`)—ditampilkan bersama gambar masing-masing, kode unit, deskripsi ringkas, pemilih tanggal acara, serta tombol perbesaran foto melalui dialog `InteractiveViewer`. Melalui integrasi `_loadAllFromHive()`, `_saveDraftToHive()`, dan `_saveJadwalToHive()`, setiap pemilihan aset pada katalog, perubahan tanggal, pemilihan tim penanggung jawab, hingga pengetikan nama pengantin tersimpan langsung pada perangkat sehingga tetap terjaga ketika aplikasi ditutup atau peramban dimuat ulang.
+
+### 3.2. Hasil Pengujian Fungsionalitas dan Aturan Bisnis (*Black-Box Testing*)
+
+Seluruh tujuh skenario pada Tabel 2 dijalankan secara langsung pada aplikasi untuk mengamati kesesuaian antara masukan pengguna dan respons aktual sistem. Pada catatan awal pengujian (`TABEL PENGUJIAN.docx`), enam skenario langsung dinyatakan berhasil, sedangkan skenario pengembalian barang ke gudang (`R-04`) awalnya tercatat memerlukan verifikasi lanjutan karena baru teramati ketersediaan tombolnya. Verifikasi lanjutan kemudian dilaksanakan dan terekam secara lengkap melalui tangkapan layar eksekusi tombol `Selesai Acara / Kembali Gudang (R-04)` hingga pemeriksaan ulang status inventaris di katalog. Rangkuman hasil pengujian aktual seluruh skenario disajikan pada Tabel 3.
+
+**Tabel 3.** Hasil Pengujian *Black-Box* Fitur Operasional dan Aturan Bisnis
+
+| No. | Skenario Pengujian | Hasil Pengujian Aktual | Bukti Pengamatan | Status |
+| :---: | :--- | :--- | :--- | :---: |
+| 1 | Validasi konflik jadwal tim PJ (`R-01`) | Input jadwal baru `maftah` pada tanggal `2026-12-25` dengan `Tim A (Budi)` ditolak karena `Tim A (Budi)` sudah bertugas pada transaksi `khoir` di tanggal tersebut; tampil notifikasi merah `DITOLAK (Rule R-01): Tim A (Budi) sudah bertugas di tanggal 2026-12-25!`. | `Gambar 1` | Berhasil |
+| 2 | Validasi konflik inventaris (`R-02`) | Pada tanggal `2026-12-25`, kartu `BJ-01` dan `BJ-02` yang dipakai transaksi `khoir` menampilkan label merah `Terpakai Hari H (R-02)` dengan tombol `Pilih Ini` nonaktif, sedangkan `BJ-03` tetap berstatus `Tersedia`. | `Gambar 2` | Berhasil |
+| 3 | Penerapan *laundry* H+1 (`R-03`) | Saat pemilih tanggal digeser ke `2026-12-26` (H+1 dari jadwal `2026-12-25`), kartu `BJ-01` dan `BJ-02` otomatis menampilkan label merah `Laundry H+1 (R-03)` dan tombol pemilihan tetap terkunci, sedangkan `BJ-03` tetap `Tersedia`. | `Gambar 3` | Berhasil |
+| 4 | Pengembalian barang ke gudang (`R-04`) | Tombol hijau `Selesai Acara / Kembali Gudang (R-04)` pada transaksi `khoir` mengubah chip status menjadi `Selesai`, memunculkan notifikasi `Rule R-04 Aktif: Barang kembali ke gudang!`, dan mengembalikan `BJ-01` serta `BJ-02` ke status `Tersedia` pada `2026-12-26`. | `Gambar 4` dan `Gambar 5` | Berhasil |
+| 5 | Penyimpanan data booking | Transaksi yang disimpan muncul secara terstruktur pada halaman `4. Catatan` (`khoir` dan `Mafthah & Andi`) lengkap dengan tanggal acara, tanggal `Laundry H+1 (R-03)`, tim PJ, dan rincian aset. | Tangkapan layar `LOCAL` | Berhasil |
+| 6 | Penghapusan data booking | Menekan ikon hapus pada kartu booking mengurangi daftar transaksi di halaman `4. Catatan` (dari 3 menjadi 2 catatan) dan menampilkan notifikasi jingga `Jadwal booking berhasil dihapus.`. | Tangkapan layar `Hapus data booking` | Berhasil |
+| 7 | Validasi *input* kosong | Menekan `Simpan & Kunci Jadwal` saat kolom `Nama Pengantin & Lokasi Acara` kosong ditolak dengan notifikasi jingga `Harap isi Nama Pengantin & Lokasi Acara!`. | Tangkapan layar `validasi input kosong` | Berhasil |
+
+![Pengujian Konflik Jadwal Tim Penanggung Jawab (R-01)](../Pengujian/Gambar%201.%20Pengujian%20Konflik%20Jadwal%20Tim%20Penanggung%20Jawab%20%28R-01%29.png)  
+**Gambar 1.** Penolakan transaksi baru oleh Rule `R-01` ketika `Tim A (Budi)` sudah terjadwal pada `2026-12-25`.
+
+![Pengujian Konflik Ketersediaan Inventaris (R-02)](../Pengujian/Gambar%203.%20Pengujian%20Konflik%20Ketersediaan%20Inventaris%20%28R-02%29.png)  
+**Gambar 2.** Penguncian inventaris `BJ-01` dan `BJ-02` dengan label `Terpakai Hari H (R-02)` pada tanggal acara aktif.
+
+![Pengujian Jeda Pencucian H+1 (R-03)](../Pengujian/LAUNDRY%20.png)  
+**Gambar 3.** Pemberlakuan status `Laundry H+1 (R-03)` pada `BJ-01` dan `BJ-02` saat tanggal digeser ke `2026-12-26`.
+
+![Pengujian Eksekusi Tombol Selesai Acara (R-04)](../Pengujian/SELESAI%20ACARA.png)  
+**Gambar 4.** Perubahan status transaksi `khoir` menjadi `Selesai` beserta notifikasi aktivasi Rule `R-04`.
+
+![Verifikasi Ketersediaan Inventaris Pasca Rule R-04](../Pengujian/Screenshot%202026-12-20%20132157.png)  
+**Gambar 5.** Status `BJ-01` dan `BJ-02` kembali `Tersedia` setelah transaksi diselesaikan melalui Rule `R-04`.
+
+Pengamatan langsung pada Gambar 1 hingga Gambar 5 memperlihatkan bahwa keempat aturan bisnis bekerja saling melengkapi untuk menjaga konsistensi operasional. Rule `R-01` mencegah satu tim penanggung jawab ditugaskan pada dua lokasi berbeda di hari yang sama sebelum data masuk ke Hive. Pada tingkat inventaris, Rule `R-02` dan `R-03` memblokir pemilihan ulang `BJ-01` dan `BJ-02` pada hari acara maupun hari berikutnya, sambil tetap membiarkan busana lain yang tidak terikat jadwal (`BJ-03`) tersedia untuk dipilih klien lain. Setelah tombol penyelesaian acara pada Gambar 4 dijalankan, penghitung status langsung melepaskan penguncian sehingga `BJ-01` dan `BJ-02` tampil hijau kembali pada Gambar 5.
+
+### 3.3. Pembahasan Komparatif dan Keterbatasan Sistem
+
+Dibandingkan penelitian sistem informasi WO sebelumnya yang umumnya bertumpu pada situs web daring dan peladen terpusat [3]–[7], [9], [11] atau aplikasi seluler yang tetap mensyaratkan koneksi internet [8], aplikasi yang dibangun pada penelitian ini mampu menjalankan pencatatan, validasi bentrok, dan penyimpanan riwayat booking secara luring mandiri di perangkat melalui kotak penyimpanan `wo_neng_tiara_box`. Pencapaian tersebut memperluas penerapan arsitektur *offline-first* yang sebelumnya divalidasi oleh Syah et al. [18] pada aplikasi kasir ritel menuju domain penjadwalan kalender penyewaan aset WO. Selain itu, penerapan aturan deterministik `R-01` hingga `R-04` menjawab keterbatasan studi penjadwalan klinik atau janji temu [15], [16] dengan menambahkan jeda perawatan H+1 khusus busana yang berlandaskan kebutuhan waktu proses pencucian pada studi Sari et al. [2], tanpa menghadirkan kerumitan konfigurasi berlebih bagi pengelola usaha skala mikro sebagaimana diingatkan pada literatur penjadwalan [1].
+
+Dari sisi rancangan kode dan evaluasi, terdapat dua keterbatasan yang perlu dicatat secara terbuka. Pertama, karena seluruh data disimpan secara lokal pada masing-masing perangkat menggunakan Hive tanpa modul sinkronisasi awan, aplikasi ini ditujukan bagi pengelola tunggal atau perangkat operasional utama dan belum mendukung pencatatan bersamaan dari beberapa perangkat admin yang berbeda; risiko konflik sinkronisasi multi-perangkat tersebut juga menjadi catatan terbuka pada kajian arsitektur *offline-first* terdahulu [18]. Kedua, evaluasi dalam penelitian ini baru mencakup pengujian fungsional *Black-Box* terhadap tujuh skenario operasional utama dan belum menyertakan pengujian kegunaan berbasis kuesioner responden pengguna akhir maupun pengujian skenario cek mundur H-1 secara terpisah dalam dokumentasi uji.
+
+---
+
+## 4. Kesimpulan
+
+Penelitian ini telah merancang, mengimplementasikan, dan menguji aplikasi mobile pengelolaan operasional *wedding organizer* untuk Neng Tiara Make Up Dekorasi menggunakan kerangka kerja Flutter, Material Design 3, serta basis data lokal Hive (`wo_neng_tiara_box`). Sistem mengintegrasikan katalog 16 busana pengantin (`BJ-01` sampai `BJ-16`) dan 18 set dekorasi pelaminan (`DK-01` sampai `DK-18`) ke dalam alur pencatatan lima tahap yang menyimpan draf konsultasi maupun riwayat transaksi secara permanen di perangkat. Berdasarkan hasil pengujian *Black-Box* pada tujuh skenario operasional, aplikasi berhasil memvalidasi kekosongan masukan, menyimpan dan menghapus catatan jadwal, menolak penugasan ganda tim penanggung jawab (`R-01`), mengunci inventaris pada hari pelaksanaan (`R-02`), memberlakukan jeda pencucian H+1 khusus busana (`R-03`), serta melepaskan kembali status ketersediaan barang setelah acara dinyatakan selesai (`R-04`).
+
+Untuk pengembangan lanjutan, sistem dapat dilengkapi modul sinkronisasi hibrida luring-ke-awan agar pencatatan jadwal tetap aman ketika suatu saat usaha dikelola oleh lebih dari satu perangkat admin secara paralel. Selain itu, perlu dilakukan evaluasi lapangan terhadap pemilik serta staf Neng Tiara Make Up Dekorasi guna mengukur tingkat kemudahan penggunaan antarmuka dan mencatat waktu layanan konsultasi pada kondisi operasional nyata, beserta penambahan skenario uji otomatis untuk pemeriksaan mundur H-1 dan batas pergantian kalender.
